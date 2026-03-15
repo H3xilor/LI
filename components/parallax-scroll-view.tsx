@@ -48,6 +48,7 @@ export default function ParallaxScrollView({
     <Animated.ScrollView
       ref={scrollRef}
       style={{ backgroundColor, flex: 1 }}
+      contentContainerStyle={styles.scrollContent}
       scrollEventThrottle={16}>
       <Animated.View
         style={[
@@ -66,12 +67,15 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
+  scrollContent: {
+    flexGrow: 1,
+  },
   header: {
     height: HEADER_HEIGHT,
     overflow: 'hidden',
   },
   content: {
-    flex: 1,
+    flexGrow: 1,
     padding: 32,
     gap: 16,
     overflow: 'hidden',

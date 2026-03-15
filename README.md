@@ -1,50 +1,80 @@
-# Welcome to your Expo app 👋
+# Paddock - Management Ecvestru
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Descriere Proiect
 
-## Get started
+**Paddock** este o aplicație mobilă complet funcțională pentru managementul cailor, antrenamentelor și competițiilor ecvestre. Aplicația oferă o soluție modernă pentru proprietarii de cai, instructori și centrelor ecvestre, permițând gestionarea eficientă a tuturor aspectelor legate de activitățile ecvestre.
 
-1. Install dependencies
+### Funcționalități Principale
+- 🐴 **Gestionare Cai** - Profiluri complete cu detalii, fotografii și istoric
+- 🏇 **Programare Antrenamente** - Planificare și urmărire a sesiunilor de antrenament
+- 🏆 **Management Competiții** - Înregistrare rezultate și clasamente
+- 📊 **Statistici și Rapoarte** - Vizualizare progres și performanțe
+- 📸 **Integrare Cameră/Galerie** - Adăugare fotografii pentru cai
+- 💾 **Stocare Locală** - Bază de date SQLite pentru funcționalitate offline
 
-   ```bash
-   npm install
-   ```
+## Tehnologii Utilizate
 
-2. Start the app
+- **Framework**: React Native cu Expo
+- **Navigare**: Expo Router (Tabs + Stack)
+- **Bază de date**: expo-sqlite
+- **Styling**: StyleSheet.create + Flexbox
+- **API-uri Native**: expo-image-picker
+- **State Management**: Context API + Hooks
 
-   ```bash
-   npx expo start
-   ```
+## Cerințe Tehnice Îndeplinite
 
-In the output, you'll find options to open the app in a
+✅ **UI/UX** - Layout responsive cu Flexbox și liste performante (FlatList)  
+✅ **Navigare** - Router cu navigatori multipli și rute dinamice  
+✅ **State Management** - useState/useEffect și Context API  
+⚠️ **Formulare** - Componente controlate (validare custom)  
+❌ **Networking** - Aplicație local-first (fără API extern)  
+⚠️ **Persistență** - SQLite complet ( AsyncStorage/NetInfo parțial)  
+✅ **API-uri Native** - Camera și galerie foto cu permisiuni  
+❌ **Notificări** - Neimplementate  
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+**Scor Conformitate: 64%**
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Instalare și Rulare
 
-## Get a fresh project
-
-When you're ready, run:
-
+### 1. Instalare Dependințe
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 2. Pornire Aplicație
+```bash
+npx expo start --tunnel
+```
 
-## Learn more
+## Structură Proiect
 
-To learn more about developing your project with Expo, look at the following resources:
+```
+app/
+├── (tabs)/           # Navigare principală (Tabs)
+│   ├── index.tsx     # Ecran principal cu statistici
+│   ├── cai.tsx       # Listă cai
+│   ├── antrenamente.tsx # Listă antrenamente
+│   └── competitii.tsx   # Listă competiții
+├── cai/              # Ecrane detalii cai
+│   ├── [id].tsx      # Detalii cal
+│   ├── adauga.tsx    # Adăugare cal nou
+│   └── edit/[id].tsx # Editare cal
+├── antrenamente/     # Ecrane antrenamente
+├── competitii/       # Ecrane competiții
+└── modal.tsx         # Modal generic
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+components/
+├── GenericList.tsx   # Listă reutilizabilă
+├── CalList.tsx       # Listă specifică cai
+└── ...
 
-## Join the community
+services/
+├── DatabaseService.ts # Serviciu bază de date
+└── ...
 
-Join our community of developers creating universal apps.
+contexts/
+└── DatabaseContext.tsx # Context global DB
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### Demonstrare Video
+📹 [Video Demo](./IMG_6404.MP4)
